@@ -6,7 +6,11 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,5 +25,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ChapterFix
+          name: ChapterFix-${{ matrix.os }}
           path: ChapterFix.dylib
